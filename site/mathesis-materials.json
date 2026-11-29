@@ -1,0 +1,11 @@
+{
+  "schema": "mathesis.materials.v1",
+  "work": "oeis-a358588-ordered-rooted-trees",
+  "version": 2,
+  "repository_url": "https://github.com/mathesis-papers/oeis-a358588-ordered-rooted-trees",
+  "site_url": "https://papers.trureturing.org/oeis-a358588-ordered-rooted-trees/",
+  "doi": null,
+  "reading": {},
+  "slides": [],
+  "visualizations": []
+}

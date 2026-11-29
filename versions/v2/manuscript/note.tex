@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Wu's unordered tree-height conjectures and the Hyatt--Remmel count},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Rooted trees; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Wu's unordered tree-height conjectures and the Hyatt--Remmel count}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+
+\begin{abstract}
+For rooted trees whose height equals their number of internal vertices,
+we prove Chai Wah Wu's unordered generating-function and recurrence
+conjectures (OEIS A358587, Formula, 15 April 2024, rev.~14 \cite{unordered})
+and derive his ordered analogues (OEIS A358588, Formula, 14 April 2024,
+rev.~12 \cite{oeis}) from Hyatt and Remmel's refined count \cite[Theorem~10]{hr}.
+Pruning the leaves gives a path with one extra leaf; in the unordered
+case, only the bottom fork has interchangeable branches.
+\end{abstract}
+
+Height counts \emph{vertices} on a longest root-to-leaf path. An internal
+vertex is one with a child. Let $a(n)$ count the $n$-vertex rooted trees with
+height equal to their number of internal vertices and a linear order on each
+list of children. Let $b(n)$ count them without child order. Set $a(0)=b(0)=0$.
+
+\begin{theorem}[Ordered case, after Hyatt and Remmel]\label{thm:main}
+In $\mathbb{Z}[[x]]$,
+\begin{equation}\label{eq:gf}
+\sum_{n\ge 0}a(n)x^n=\frac{x^5(1-x+x^2)}{(1-x)^3(1-3x+x^2)^2}.
+\end{equation}
+The values at $n=1,\ldots,7$ are $(0,0,0,0,1,8,41)$. For $n>7$,
+\begin{align*}
+a(n)={}&9a(n-1)-32a(n-2)+58a(n-3)-58a(n-4)\\
+       &+32a(n-5)-9a(n-6)+a(n-7).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Hyatt and Remmel \cite[Theorem~10]{hr} count ordered trees with $r$ edges,
+$j+1$ internal vertices and edge height $j$. Substituting $r=n-1$ and
+$j=m-1$ gives $(2m-5)\binom{n+m-4}{2m-2}$ for $n$-vertex trees with
+$m\ge3$ internal vertices. This is also a specialization of
+\href{https://doi.org/10.1016/0095-8956(83)90019-9}{Kemp's bounded-height count}
+(1983, Theorem~1; see \cite[Theorem~8]{hr}). For fixed $m$, the binomial series gives weight
+$(2m-5)x^{m+2}/(1-x)^{2m-1}$.
+
+The singleton has height one and no internal vertices. In a larger tree,
+delete all leaves in one step. The remaining skeleton $S$ has the $m$
+internal vertices and height one less than the original: a longest path in
+$S$ extends by a deleted leaf, and every original root-to-leaf path loses
+just its last vertex. Hence $S$ has height $m-1$ on $m$ vertices, with
+$m\ge3$ since trees on one or two vertices are paths.
+
+A longest path in $S$ omits one vertex, a leaf attached at one of the first
+$m-2$ positions from the root. We use these skeletons again in Corollary~\ref{cor:unordered}.
+
+With $u=m-3$ and $z=x/(1-x)^2$, the generating function is therefore
+\[
+\frac{x^5}{(1-x)^5}\sum_{u\ge 0}(2u+1)z^u
+=\frac{x^5}{(1-x)^5}\frac{1+z}{(1-z)^2}.
+\]
+Since $z(0)=0$ this is a formal series, and simplification gives
+\eqref{eq:gf}, Wu's quotient with signs normalized. Summing the refined counts gives
+\begin{equation}\label{eq:sum}
+a(n)=\sum_{u=0}^{n-5}(2u+1)\binom{n+u-1}{2u+4}\quad(n\ge5),
+\end{equation}
+with no trees below size five. This gives $1,8,41$ at degrees five to seven.
+
+The denominator in \eqref{eq:gf} expands to
+$1-9x+32x^2-58x^3+58x^4-32x^5+9x^6-x^7$.
+Multiplying by this polynomial and comparing coefficients above degree
+seven, where the numerator vanishes, gives the signed recurrence.
+\end{proof}
+
+\begin{corollary}\label{cor:unordered}
+For unordered rooted trees,
+\begin{equation}\label{eq:unordered}
+\sum_{n\ge0}b(n)x^n=\frac{x^5(1-x+x^2)}{(1-x)^2(1+x)(1-2x)^2}.
+\end{equation}
+The values at $n=1,\ldots,7$ are $(0,0,0,0,1,4,14)$. For $n>7$,
+\[
+b(n)=5b(n-1)-7b(n-2)-b(n-3)+8b(n-4)-4b(n-5).
+\]
+\end{corollary}
+
+\begin{proof}
+In an unordered skeleton on $m$ vertices, the first $m-3$ attachment
+positions each give one tree in which the branches have different lengths.
+At each of those positions, the $m$ vertices have distinct places for the
+leaf multiplicities, with two positive multiplicities at the tips. Each
+skeleton therefore contributes $x^{m+2}/(1-x)^m$. In the bottom fork the
+two tips can be exchanged. Their positive multiplicities form a pair
+$1\le i\le j$, with total weight $\sum x^{i+j}=x^2/((1-x)(1-x^2))$,
+since $i=1+p$ and $j=i+q$ with $p,q\ge0$. The other $m-2$ multiplicities
+are arbitrary, so this skeleton contributes
+$x^{m+2}/((1-x)^{m-1}(1-x^2))$.
+
+Set $t=x/(1-x)$. Summing the two contributions over $m\ge3$ gives
+\[
+\frac{x^5}{(1-x)^3}\left(\frac{t}{(1-t)^2}
+  +\frac{1}{(1+x)(1-t)}\right),
+\]
+which simplifies to \eqref{eq:unordered}. Its denominator expands to
+$1-5x+7x^2+x^3-8x^4+4x^5$. Comparing coefficients gives the initial
+values and, above degree seven, the recurrence.
+\end{proof}
+
+\paragraph{Proof and finite checks.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/575613e5379eb87fe3864e153865315d22e76dbf/D5/S3/Combinatorics/OrderedTrees/A358588.lean#L180}{\texttt{A358588.result}}
+proves that the count is the cardinality of the specified finite set, the
+formal-series identity over $\mathbb{Z}$, the initial values including $a(0)$,
+and the signed recurrence. The declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/575613e5379eb87fe3864e153865315d22e76dbf/D5/S3/Combinatorics/OrderedTrees/LeafGapCount.lean#L302}{\texttt{LeafGapCount.count\_eq\_sum}}
+gives the finite sum in gap coordinates. The unordered formulas are proved
+in Corollary~\ref{cor:unordered}. For both sequences, finite tree counts and
+Andrew Howroyd's tables agree with the formulas \cite{bfile}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} Gus Wiseman, OEIS A358588, 25 November 2022; Chai Wah Wu's
+Formula conjectures, 14 April 2024, rev.~12. \url{https://oeis.org/A358588/internal}.
+\bibitem{unordered} Gus Wiseman, OEIS A358587, 23 November 2022; Chai Wah Wu's
+Formula conjectures, 15 April 2024, rev.~14. \url{https://oeis.org/A358587/internal}.
+\bibitem{hr} Matthew Hyatt and Jeffrey Remmel, \emph{The classification
+of $231$-avoiding permutations by descents and maximum drop},
+\href{https://arxiv.org/abs/1208.1052v1}{arXiv:1208.1052v1}, 5 August 2012.
+\bibitem{bfile} Andrew Howroyd, \emph{Tables through 200 vertices}, OEIS
+A358588 and A358587. \url{https://oeis.org/A358588/b358588.txt};
+\url{https://oeis.org/A358587/b358587.txt}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

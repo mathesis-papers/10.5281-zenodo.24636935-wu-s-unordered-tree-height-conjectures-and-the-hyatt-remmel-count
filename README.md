@@ -1,9 +1,25 @@
-# Mathesis paper template
+# Wu's unordered tree-height conjectures and the Hyatt–Remmel count
 
-One repository for one exact Mathesis paper version. This template has no selected paper and no example books.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+For rooted trees whose height equals their number of internal vertices, we prove Chai Wah Wu's unordered generating-function and recurrence conjectures (OEIS A358587, Formula, 15 April 2024, rev. 14) and derive his ordered analogues (OEIS A358588, Formula, 14 April 2024, rev. 12) from Hyatt and Remmel's refined count (arXiv:1208.1052v1, Theorem 10). Pruning the leaves gives a path with one extra leaf; in the unordered case, only the bottom fork has interchangeable branches.
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 2
+- Mathesis record: [oeis-a358588-ordered-rooted-trees](https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a358588-ordered-rooted-trees?version=2)
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `paper.py fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). Wu's unordered tree-height conjectures and the Hyatt–Remmel count. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/oeis-a358588-ordered-rooted-trees?version=2
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/575613e5379eb87fe3864e153865315d22e76dbf/D5/S3/Combinatorics/OrderedTrees/A358588.lean#L180) | No public receipt |
+| Corollary (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/575613e5379eb87fe3864e153865315d22e76dbf/D5/S3/Combinatorics/OrderedTrees/A358588.lean#L180) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).

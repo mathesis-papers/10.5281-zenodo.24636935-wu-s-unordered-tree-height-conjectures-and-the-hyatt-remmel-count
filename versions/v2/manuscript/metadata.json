@@ -1,0 +1,15 @@
+{
+  "id": "oeis-a358588-ordered-rooted-trees",
+  "revision": 2,
+  "problem_ids": ["oeis-a358588-ordered-rooted-trees"],
+  "topic": "Chai Wah Wu’s conjectured generating functions and signed recurrences for ordered and unordered rooted trees whose height equals their number of internal vertices",
+  "title": "Wu's unordered tree-height conjectures and the Hyatt–Remmel count",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "For rooted trees whose height equals their number of internal vertices, we prove Chai Wah Wu's unordered generating-function and recurrence conjectures (OEIS A358587, Formula, 15 April 2024, rev. 14) and derive his ordered analogues (OEIS A358588, Formula, 14 April 2024, rev. 12) from Hyatt and Remmel's refined count (arXiv:1208.1052v1, Theorem 10). Pruning the leaves gives a path with one extra leaf; in the unordered case, only the bottom fork has interchangeable branches.",
+  "summary": "A358588.result proves the ordered cardinality, generating function, initial values and recurrence in Lean; LeafGapCount.count_eq_sum gives the ordered binomial count, which also follows from Hyatt and Remmel's Theorem 10. The proof of the unordered formulas accounts for the exchange of the bottom fork's two branches.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/575613e5379eb87fe3864e153865315d22e76dbf/D5/S3/Combinatorics/OrderedTrees/A358588.lean#L180"
+}
